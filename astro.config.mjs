@@ -10,6 +10,7 @@ export default defineConfig({
 	site: origin,
 	base: pathname,
 	trailingSlash: 'always',
+	prerenderConflictBehavior: 'error',
 	integrations: [sitemap()],
 	markdown: {
 		processor: unified({ rehypePlugins: [literalHtml] }),

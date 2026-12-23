@@ -1,6 +1,6 @@
 // Posts are generated text. HTML inside them is shown as characters instead of being run or
 // dropped, and links may only use ordinary schemes. The pipeline refuses such posts as well.
-const ALLOWED = /^(?:https?:|mailto:|[/#.?]|[^:]*$)/i;
+const ALLOWED = /^(?:https?:|mailto:|[^:/?#]*(?:[/?#]|$))/i;
 
 export function literalHtml() {
 	const walk = (node) => {
