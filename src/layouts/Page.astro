@@ -1,0 +1,48 @@
+---
+import '../styles/site.css';
+import { SITE, path } from '../site';
+
+interface Props {
+	title?: string;
+	description?: string;
+	runId?: string;
+	published?: Date;
+}
+const { title, description = SITE.description, runId, published } = Astro.props;
+const name = title ? `${title} | ${SITE.title}` : SITE.title;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+
+<!doctype html>
+<html lang="ko">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>{name}</title>
+		<meta name="description" content={description} />
+		<link rel="canonical" href={canonical} />
+		<link rel="icon" type="image/svg+xml" href={path('favicon.svg')} />
+		<link rel="alternate" type="application/rss+xml" title={SITE.title} href={path('rss.xml')} />
+		<meta property="og:site_name" content={SITE.title} />
+		<meta property="og:title" content={title ?? SITE.title} />
+		<meta property="og:description" content={description} />
+		<meta property="og:url" content={canonical} />
+		<meta property="og:type" content={published ? 'article' : 'website'} />
+		<meta property="og:locale" content="ko_KR" />
+		{published && <meta property="article:published_time" content={published.toISOString()} />}
+		<meta name="twitter:card" content="summary" />
+		{/* content-agent looks for this before it posts a link to the page */}
+		{runId && <meta name="content-agent-run" content={runId} />}
+	</head>
+	<body>
+		<header>
+			<a class="name" href={path()}>{SITE.title}</a>
+			<nav>
+				{SITE.threadsUrl && <a href={SITE.threadsUrl}>Threads</a>}
+				<a href={path('rss.xml')}>RSS</a>
+				{SITE.subscribeUrl && <a class="button" href={SITE.subscribeUrl}>뉴스레터 구독</a>}
+			</nav>
+		</header>
+		<main><slot /></main>
+	</body>
+</html>

@@ -1,0 +1,23 @@
+---
+import Page from '../layouts/Page.astro';
+import { allPosts, day } from '../posts';
+import { SITE, path } from '../site';
+
+const posts = await allPosts();
+---
+
+<Page>
+	<p class="intro">{SITE.description}</p>
+	{posts.length === 0 && <p>아직 공개한 글이 없습니다.</p>}
+	<ul class="posts">
+		{
+			posts.map(({ id, data }) => (
+				<li>
+					<time datetime={data.pubDate.toISOString().slice(0, 10)}>{day(data.pubDate)}</time>
+					<h2><a href={path(`posts/${id}/`)}>{data.title}</a></h2>
+					<p>{data.description}</p>
+				</li>
+			))
+		}
+	</ul>
+</Page>

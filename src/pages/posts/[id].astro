@@ -1,0 +1,28 @@
+---
+import { render } from 'astro:content';
+import Page from '../../layouts/Page.astro';
+import { allPosts, day } from '../../posts';
+import { SITE } from '../../site';
+
+export async function getStaticPaths() {
+	return (await allPosts()).map((post) => ({ params: { id: post.id }, props: { post } }));
+}
+const { post } = Astro.props;
+const { Content } = await render(post);
+---
+
+<Page title={post.data.title} description={post.data.description} runId={post.data.runId} published={post.data.pubDate}>
+	<article>
+		<time datetime={post.data.pubDate.toISOString().slice(0, 10)}>{day(post.data.pubDate)}</time>
+		<h1>{post.data.title}</h1>
+		<Content />
+	</article>
+	{
+		SITE.subscribeUrl && (
+			<aside>
+				<p>새 글을 메일로 받아 보세요.</p>
+				<a class="button" href={SITE.subscribeUrl}>뉴스레터 구독</a>
+			</aside>
+		)
+	}
+</Page>
